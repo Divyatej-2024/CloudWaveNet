@@ -6,11 +6,15 @@ on:
       - "infra/aws/**"
       - ".github/workflows/terraform.yml"
   push:
-    branches: [main]
+    branches: [main, development/v2]
     paths:
       - "infra/aws/**"
       - ".github/workflows/terraform.yml"
   workflow_dispatch:
+
+concurrency:
+  group: terraform-${{ github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
@@ -19,6 +23,7 @@ jobs:
   validate:
     name: Format and validate AWS Terraform
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     defaults:
       run:
         working-directory: infra/aws
