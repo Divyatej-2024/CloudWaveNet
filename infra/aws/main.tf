@@ -136,11 +136,11 @@ resource "aws_security_group" "baseline" {
   vpc_id      = aws_vpc.main.id
 
   egress {
-    description = "Default outbound access; tighten for deployed workloads."
+    description = "Internal VPC traffic only; define workload-specific outbound access separately."
     from_port   = 0
     to_port     = 0
     protocol    = "-1"
-    cidr_blocks = ["0.0.0.0/0"]
+    cidr_blocks = [var.vpc_cidr]
   }
 
   tags = {
